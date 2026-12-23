@@ -34,12 +34,19 @@ def create_source_file(file_name: str):
 
 
 def process_file(source_file: str, target_file: str):
-    """
-    Частина б) — заглушка для Учасника 1 (Софія Подус).
-    Читає source_file, замінює великі літери на малі й записує у target_file.
-    """
-    pass
-
+    try:
+        with open(source_file, encoding="utf-8") as source:
+            text = source.read()
+        with open(target_file, "w", encoding="utf-8") as target:
+            target.write(text.lower())
+    except UnicodeError:
+        print("Помилка кодування тексту. Використовуйте UTF-8.")
+        return False
+    except OSError as error:
+        print("Помилка доступу до файлу:", error.filename)
+        return False
+    print(f"Результат записано у файл {target_file}.")
+    return True
 
 def print_file_by_lines(file_name: str):
     """
