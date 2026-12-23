@@ -1,0 +1,60 @@
+"""
+Практична робота 4. Варіант 20 (файли TF26_1.txt та TF26_2.txt).
+Командний проєкт:
+  - Тімлід (Дарина Лісовська): частина а) — створення TF26_1.txt
+  - Учасник 1 (Софія Подус): частина б) — обробка у TF26_2.txt
+  - Учасник 2 (Софія Лисянська): частина в) — виведення TF26_2.txt
+"""
+
+from file_utils import open_file
+
+FILE_1 = "TF26_1.txt"
+FILE_2 = "TF26_2.txt"
+
+
+def create_source_file(file_name: str):
+    """
+    Частина а): створює текстовий файл із рядків латинських букв різної довжини.
+    """
+    lines = [
+        "Hello World",
+        "PYTHON Programming Language",
+        "Sumy State University",
+        "CoMpUtEr ScIeNcE",
+        "GitHub Team Work"
+    ]
+
+    file = open_file(file_name, "w")
+    if file is not None:
+        for line in lines:
+            file.write(line + "\n")
+        file.close()
+        print(f"Information was successfully added to {file_name}!")
+        print(f"File {file_name} was closed!")
+
+
+def process_file(source_file: str, target_file: str):
+    """
+    Частина б) — заглушка для Учасника 1 (Софія Подус).
+    Читає source_file, замінює великі літери на малі й записує у target_file.
+    """
+    pass
+
+
+def print_file_by_lines(file_name: str):
+    """
+    Частина в) — заглушка для Учасника 2 (Софія Лисянська).
+    Читає file_name і друкує його вміст по рядках.
+    """
+    pass
+
+
+def main():
+    create_source_file(FILE_1)
+    # Після злиття гілок ці функції будуть працювати повністю:
+    process_file(FILE_1, FILE_2)
+    print_file_by_lines(FILE_2)
+
+
+if __name__ == "__main__":
+    main()
