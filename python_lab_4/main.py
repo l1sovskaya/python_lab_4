@@ -1,11 +1,14 @@
-"""
-Практична робота 4. Варіант 20 (файли TF26_1.txt та TF26_2.txt).
+"""Практична робота 4. Варіант 20 (файли TF26_1.txt та TF26_2.txt).
 Командний проєкт:
   - Тімлід (Дарина Лісовська): частина а) — створення TF26_1.txt
   - Учасник 1 (Софія Подус): частина б) — обробка у TF26_2.txt
   - Учасник 2 (Софія Лисянська): частина в) — виведення TF26_2.txt
 """
 
+# Зауваження (Лисянська Софія):
+# 1. У заголовку вказано "Варіант 20", але умова та файли TF26 відповідають
+#    варіанту 26.
+# 2. create_source_file() не обробляє помилки запису, краще використати with.
 from file_utils import open_file
 
 FILE_1 = "TF26_1.txt"
@@ -19,6 +22,7 @@ def create_source_file(file_name: str):
     lines = [
         "Hello World",
         "PYTHON Programming Language",
+
         "Sumy State University",
         "CoMpUtEr ScIeNcE",
         "GitHub Team Work"
@@ -50,17 +54,39 @@ def process_file(source_file: str, target_file: str):
 
 def print_file_by_lines(file_name: str):
     """
-    Частина в) — заглушка для Учасника 2 (Софія Лисянська).
-    Читає file_name і друкує його вміст по рядках.
+    Частина в): читає file_name і друкує його вміст по рядках.
+    Повертає True, якщо файл успішно прочитано.
     """
-    pass
+    file = open_file(file_name, "r")
+    if file is None:
+        return False
+
+    try:
+        with file:                      # файл закриється автоматично
+            lines = file.read().splitlines()
+    except UnicodeError:
+        print("Помилка кодування тексту. Використовуйте UTF-8.")
+        return False
+    except OSError as error:
+        print("Помилка читання файлу:", error)
+        return False
+
+    if not lines:
+        print(f"Файл {file_name} порожній.")
+    else:
+        print(f"Вміст файлу {file_name}:")
+        for line in lines:
+            print(line)
+    print(f"File {file_name} was closed!")
+    return True
 
 
 def main():
     create_source_file(FILE_1)
-    # Після злиття гілок ці функції будуть працювати повністю:
-    process_file(FILE_1, FILE_2)
-    print_file_by_lines(FILE_2)
+    # друк виконується лише після успішного оброблення,
+    # щоб не показати старий вміст файлу
+    if process_file(FILE_1, FILE_2):
+        print_file_by_lines(FILE_2)
 
 
 if __name__ == "__main__":
